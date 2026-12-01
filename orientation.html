@@ -8,9 +8,9 @@
 :root{--bg:#f4f6f8;--card:#fff;--ink:#17202b;--mute:#5d6774;--line:#dfe4ea;--acc:#0f766e;--acc2:#e3f4f2;--warn:#a1520b;--warnbg:#fdf2e4;--sisr:#1d4ed8;--sisr2:#e6edfb;--slam:#c2410c;--slam2:#fbece4;--r:12px}
 *{box-sizing:border-box}
 body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
-header{max-width:760px;margin:auto;padding:18px 18px 0}
+header{max-width:880px;margin:auto;padding:18px 18px 0}
 h1{font-size:22px;margin:0}.sub{color:var(--mute);margin:2px 0 0}
-main{max-width:760px;margin:auto;padding:14px 18px 60px}
+main{max-width:880px;margin:auto;padding:14px 18px 60px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:14px}
 .card h2{font-size:18px;margin:0 0 8px}.card h3{font-size:16px;margin:14px 0 4px}
 .btn{border:0;background:var(--acc);color:#fff;padding:12px 18px;border-radius:10px;cursor:pointer;font:inherit;font-weight:600;min-height:44px}
@@ -19,6 +19,8 @@ main{max-width:760px;margin:auto;padding:14px 18px 60px}
 .opt{display:block;width:100%;text-align:left;border:2px solid var(--line);background:#fff;padding:14px;border-radius:10px;margin:8px 0;cursor:pointer;font:inherit;color:var(--ink);min-height:52px}
 .opt:hover,.opt:focus-visible{border-color:var(--acc);outline:none}
 .opt[aria-pressed=true]{border-color:var(--acc);background:var(--acc2)}
+.opt kbd{display:inline-block;min-width:24px;margin-right:10px;padding:0 6px;border:1px solid var(--line);border-radius:5px;font:600 13px ui-monospace,Consolas,monospace;color:var(--mute);text-align:center}
+@media(hover:none){.opt kbd{display:none}}
 .prog{height:8px;background:#e4e8ed;border-radius:4px;overflow:hidden;margin:4px 0 14px}.prog i{display:block;height:100%;background:var(--acc);transition:width .2s}
 .lab{color:var(--mute);font-size:14px}
 .note{background:var(--acc2);border-radius:8px;padding:10px 12px;margin:10px 0}
@@ -61,6 +63,7 @@ a{color:var(--acc)}
 <li><b>16 questions</b>, environ 8 minutes. Il n'y a <b>pas de bonne réponse</b> : répondez ce qui vous ressemble, pas ce qui vous paraît « bien ».</li>
 <li>À la fin, vous voyez votre profil, des métiers qui vous correspondent et la façon dont ces métiers évoluent.</li>
 <li>Le questionnaire <b>ne décide rien</b> et n'est <b>pas noté</b>. C'est un point de départ pour en parler avec votre enseignant et avec les BTS2.</li>
+<li>Au clavier : touches <b>1</b>, <b>2</b>, <b>3</b>… pour choisir, <b>Retour arrière</b> pour revenir.</li>
 </ul>
 <div class="id" id="identite"><span class="lab">Connexion au portail…</span></div>
 <p style="margin-top:14px"><button class="btn" id="b-go">Commencer</button></p>
@@ -91,6 +94,7 @@ a{color:var(--acc)}
 <p class="profil" id="r-profil"></p>
 <p id="r-phrase"></p>
 <p id="r-choix"></p>
+<p class="lab">Après l'envoi, votre enseignant affiche au tableau le résultat de la classe : seulement la répartition, sans aucun nom.</p>
 <div id="r-ordi"></div>
 </div>
 
@@ -270,7 +274,8 @@ function poser(){
   ordreDe(q).forEach(function(i){
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'opt';
-    b.textContent = q.o[i][0];
+    var k = document.createElement('kbd'); k.textContent = String(z.children.length + 1);
+    b.appendChild(k); b.appendChild(document.createTextNode(q.o[i][0]));
     b.setAttribute('aria-pressed', R[q.k] === lettre(i) ? 'true' : 'false');
     b.addEventListener('click', function(){
       R[q.k] = lettre(i); garder();
@@ -282,6 +287,12 @@ function poser(){
   var p = z.querySelector('[aria-pressed=true]') || z.firstChild; if (p) p.focus({preventScroll:true});
 }
 $('b-prec').addEventListener('click', function(){ if (I > 0) { I--; poser(); } });
+document.addEventListener('keydown', function(e){
+  if ($('v-question').hidden || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === 'Backspace') { e.preventDefault(); if (I > 0) { I--; poser(); } return; }
+  var n = parseInt(e.key, 10); if (!(n >= 1)) return;
+  var b = $('q-options').children[n - 1]; if (b) { e.preventDefault(); b.click(); }
+});
 
 /* ─── Le calcul du profil ────────────────────────────────────────── */
 function calcul(){
