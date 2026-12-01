@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SISR ou SLAM ? — Mon parcours BTS SIO</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--ink:#17202b;--mute:#5d6774;--line:#dfe4ea;--acc:#0f766e;--acc2:#e3f4f2;--warn:#a1520b;--warnbg:#fdf2e4;--sisr:#1d4ed8;--sisr2:#e6edfb;--slam:#c2410c;--slam2:#fbece4;--r:12px}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{max-width:760px;margin:auto;padding:18px 18px 0}
+h1{font-size:22px;margin:0}.sub{color:var(--mute);margin:2px 0 0}
+main{max-width:760px;margin:auto;padding:14px 18px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:14px}
+.card h2{font-size:18px;margin:0 0 8px}.card h3{font-size:16px;margin:14px 0 4px}
+.btn{border:0;background:var(--acc);color:#fff;padding:12px 18px;border-radius:10px;cursor:pointer;font:inherit;font-weight:600;min-height:44px}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.ghost{background:transparent;color:var(--mute);border:1px solid var(--line);font-weight:400}
+.opt{display:block;width:100%;text-align:left;border:2px solid var(--line);background:#fff;padding:14px;border-radius:10px;margin:8px 0;cursor:pointer;font:inherit;color:var(--ink);min-height:52px}
+.opt:hover,.opt:focus-visible{border-color:var(--acc);outline:none}
+.opt[aria-pressed=true]{border-color:var(--acc);background:var(--acc2)}
+.prog{height:8px;background:#e4e8ed;border-radius:4px;overflow:hidden;margin:4px 0 14px}.prog i{display:block;height:100%;background:var(--acc);transition:width .2s}
+.lab{color:var(--mute);font-size:14px}
+.note{background:var(--acc2);border-radius:8px;padding:10px 12px;margin:10px 0}
+.warn{background:var(--warnbg);border-radius:8px;padding:10px 12px;margin:10px 0}
+ul.tight{margin:6px 0;padding-left:20px}ul.tight li{margin:4px 0}
+.nav{display:flex;justify-content:space-between;gap:8px;margin-top:10px}
+.jauge{position:relative;height:18px;border-radius:9px;background:linear-gradient(90deg,var(--sisr) 0%,#c9ced6 50%,var(--slam) 100%);margin:28px 0 6px}
+.jauge b{position:absolute;top:-8px;width:6px;height:34px;margin-left:-3px;background:var(--ink);border-radius:3px}
+.jauge-l{display:flex;justify-content:space-between;font-size:14px;font-weight:600}.jauge-l span:first-child{color:var(--sisr)}.jauge-l span:last-child{color:var(--slam)}
+.profil{font-size:24px;font-weight:700;margin:6px 0 2px}
+.metiers{display:grid;gap:10px;grid-template-columns:1fr 1fr}@media(max-width:600px){.metiers{grid-template-columns:1fr}}
+.metier{border:1px solid var(--line);border-left:5px solid var(--slam);border-radius:10px;padding:10px 12px;background:#fff}
+.metier.sisr{border-left-color:var(--sisr)}
+.metier h4{margin:0 0 4px;font-size:15px}.metier p{margin:2px 0;font-size:14px}
+.metier .tag{font-size:12px;color:var(--mute)}
+.chiffres{display:grid;gap:10px;grid-template-columns:1fr 1fr}@media(max-width:600px){.chiffres{grid-template-columns:1fr}}
+.chiffre{background:var(--slam2);border-radius:10px;padding:10px 12px}.chiffre .num{display:block;font-size:20px;color:var(--slam)}
+.chiffre.pos{background:var(--acc2)}.chiffre.pos .num{color:var(--acc)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mute);font-weight:600}
+.id{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px}
+.pastille{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:600}
+.pastille.ok{background:var(--acc2);color:var(--acc)}.pastille.ko{background:var(--warnbg);color:var(--warn)}
+.sources{font-size:13px;color:var(--mute)}.sources a{color:var(--mute)}
+a{color:var(--acc)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+<h1>SISR ou SLAM ?</h1>
+<p class="sub">BTS SIO 1re année · un questionnaire pour éclairer votre choix d'option</p>
+</header>
+<main>
+
+<!-- ─── Accueil ─────────────────────────────────────────────── -->
+<section id="v-accueil">
+<div class="card">
+<h2>Avant de commencer</h2>
+<ul class="tight">
+<li><b>16 questions</b>, environ 8 minutes. Il n'y a <b>pas de bonne réponse</b> : répondez ce qui vous ressemble, pas ce qui vous paraît « bien ».</li>
+<li>À la fin, vous voyez votre profil, des métiers qui vous correspondent et la façon dont ces métiers évoluent.</li>
+<li>Le questionnaire <b>ne décide rien</b> et n'est <b>pas noté</b>. C'est un point de départ pour en parler avec votre enseignant et avec les BTS2.</li>
+</ul>
+<div class="id" id="identite"><span class="lab">Connexion au portail…</span></div>
+<p style="margin-top:14px"><button class="btn" id="b-go">Commencer</button></p>
+<p class="lab" id="deja" hidden></p>
+</div>
+</section>
+
+<!-- ─── Une question ────────────────────────────────────────── -->
+<section id="v-question" hidden>
+<div class="card">
+<div class="lab" id="q-partie"></div>
+<div class="prog" aria-hidden="true"><i id="q-prog"></i></div>
+<h2 id="q-texte"></h2>
+<div id="q-options" role="group"></div>
+<div class="nav">
+<button class="btn ghost" id="b-prec">‹ Précédente</button>
+<span class="lab" id="q-num"></span>
+</div>
+</div>
+</section>
+
+<!-- ─── Résultat ────────────────────────────────────────────── -->
+<section id="v-resultat" hidden>
+<div class="card">
+<h2>Votre profil</h2>
+<div class="jauge" role="img" id="jauge"><b id="curseur"></b></div>
+<div class="jauge-l"><span>SISR</span><span>SLAM</span></div>
+<p class="profil" id="r-profil"></p>
+<p id="r-phrase"></p>
+<p id="r-choix"></p>
+<div id="r-ordi"></div>
+</div>
+
+<div class="card">
+<h2 id="r-metiers-titre">Des métiers qui vous correspondent</h2>
+<div class="metiers" id="r-metiers"></div>
+</div>
+
+<div class="card" id="r-slam">
+<h2>Le SLAM aujourd'hui : ce qu'il faut savoir</h2>
+<p>Le développement change vite. Les tâches simples, que l'on confiait aux débutants, sont de plus en plus faites par l'IA. Le métier ne disparaît pas : il demande davantage. Le développeur de demain écrit moins de code à la main ; il <b>conçoit</b>, <b>orchestre</b> des outils et des agents d'IA, et <b>vérifie</b> ce qu'ils produisent.</p>
+<div class="chiffres">
+<div class="chiffre"><b class="num">−42 %</b>embauches en CDI de jeunes développeurs en France, mars 2026 par rapport à fin 2022. Le marché des débutants est <b>plus tendu</b>.</div>
+<div class="chiffre pos"><b class="num">+119 %</b>d'offres de développeurs demandant des compétences en IA au 1er semestre 2026, après +135 % en 2025.</div>
+<div class="chiffre pos"><b class="num">≈ 44 000 €</b>brut par an : salaire moyen d'un développeur en France. Un métier <b>très bien payé</b>, davantage avec l'expérience ou une spécialité (IA, data, cybersécurité).</div>
+<div class="chiffre pos"><b class="num">2 jours / semaine</b>de télétravail : une formule très fréquente dans les offres de développeur.</div>
+</div>
+<h3>Ce que cela veut dire pour vous</h3>
+<ul class="tight">
+<li><b>Prévoir de continuer après le BTS</b> : alternance, licence pro ou bachelor. Les places y sont <b>plus disputées</b> : un bon dossier (notes, projets, stages) fait la différence.</li>
+<li><b>Viser les compétences qui montent</b> : sécurité du code, tests automatisés, DevOps, données, intégration de l'IA. Elles sont dans vos séances du semestre.</li>
+<li><b>Travailler à la maison</b> : en SLAM, il y a des <b>devoirs maison sur ordinateur</b> (code, projets, dépôts Git). Un ordinateur chez soi est indispensable.</li>
+</ul>
+</div>
+
+<div class="card" id="r-sisr">
+<h2>Le SISR aujourd'hui : ce qu'il faut savoir</h2>
+<ul class="tight">
+<li>Au niveau bac+2, on trouve <b>directement</b> des postes de technicien et d'administrateur, surtout dans les entreprises de services numériques de la région.</li>
+<li>Les métiers qui montent : <b>cloud</b>, <b>cybersécurité</b> (SOC), supervision. Ils s'atteignent avec de l'expérience ou une poursuite d'études.</li>
+<li>Le support de premier niveau recule lui aussi avec l'IA : visez vite l'administration et la sécurité.</li>
+</ul>
+</div>
+
+<div class="card" id="r-envoi">
+<h2>Envoyer à mon enseignant</h2>
+<p>Voici exactement ce qui sera envoyé, avec votre numéro d'étudiant : vos réponses (lettres), votre profil et votre part SLAM. Rien d'autre.</p>
+<details><summary>Voir le détail</summary><table id="r-apercu"></table></details>
+<p style="margin-top:12px"><button class="btn" id="b-envoyer">Envoyer à mon enseignant</button></p>
+<p id="r-statut" class="lab" role="status"></p>
+</div>
+
+<div class="card">
+<p class="nav" style="margin:0"><button class="btn ghost" id="b-refaire">Refaire le questionnaire</button></p>
+<p class="sources">Sources : Banque de France et HEC Paris, étude sur l'IA et les embauches des jeunes (octobre 2026) ;
+Randstad, <i>Talents Tech</i> (novembre 2026) ; Indeed, salaire moyen « Développeur (H/F) » en France (novembre 2026) ;
+relevé d'offres de développeur 2026 (Welcome to the Jungle, Jooble, Indeed). Des chiffres nationaux : ils décrivent une tendance, pas votre avenir.</p>
+</div>
+</section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>
+/* =====================================================================
+   QUESTIONS — les textes et l'ordre des options sont ceux de la base
+   (portail-bts, migration 20261201170000_bts1_orientation.sql).
+   Changer un texte ou l'ordre ici oblige à le changer là-bas.
+   w : -1 penche SISR, +1 penche SLAM, 0 neutre. Le poids de la question
+   multiplie w (p). L'ordre affiché des options à deux choix est mélangé ;
+   la lettre envoyée reste celle de la base.
+   ===================================================================== */
+var Q = [
+ {k:'or-01',p:1,t:"Vendredi, 17 h. Vous préférez qu'on vous confie…",o:[
+  ["relancer le Wi-Fi d'un site client qui ne marche plus",-1],["corriger le bug qui bloque la facturation",1]]},
+ {k:'or-02',p:1,t:"Ce qui vous rend le plus fier, c'est…",o:[
+  ["voir une machine ou un réseau repartir grâce à vous",-1],["voir des gens se servir d'un outil que vous avez construit",1]]},
+ {k:'or-03',p:1,t:"Avec vos mains et votre tête, vous préférez…",o:[
+  ["brancher, configurer, installer du matériel",-1],["écrire, structurer et tester du code",1]]},
+ {k:'or-04',p:1,t:"Un problème vous plaît quand…",o:[
+  ["il faut chercher la panne en éliminant les causes une à une",-1],["il faut inventer une solution à partir d'une page blanche",1]]},
+ {k:'or-05',p:1,t:"Votre journée idéale se passe…",o:[
+  ["chez les clients, en déplacement, sur le terrain",-1],["en équipe projet, au bureau ou en télétravail",1]]},
+ {k:'or-06',p:1,t:"Le rythme qui vous va le mieux :",o:[
+  ["des interventions courtes, des urgences à régler",-1],["des projets de plusieurs semaines, avec des livraisons régulières",1]]},
+ {k:'or-07',p:1,t:"Les RH doivent créer 50 comptes. Vous proposez…",o:[
+  ["un script qui crée les 50 comptes sur le serveur",-1],["un formulaire web pour que les RH les créent elles-mêmes",1]]},
+ {k:'or-08',p:1,t:"Côté cybersécurité, vous vous voyez plutôt…",o:[
+  ["configurer le pare-feu et surveiller les attaques",-1],["écrire du code qui résiste aux injections et le tester",1]]},
+ {k:'or-09',p:1,t:"En TP, la question qui vous accroche le plus :",o:[
+  ["pourquoi ce service ne répond plus ?",-1],["pourquoi ce programme donne un mauvais résultat ?",1]]},
+ {k:'or-10',p:1,t:"Face à un client, vous cherchez d'abord à comprendre…",o:[
+  ["son parc : postes, serveurs, réseau, contraintes",-1],["son métier, pour en faire une application",1]]},
+ {k:'or-11',p:0.5,fixe:1,t:"Après le BTS, vous vous voyez plutôt…",o:[
+  ["travailler tout de suite",-1],["continuer : alternance, licence pro ou bachelor",1],["je ne sais pas encore",0]]},
+ {k:'or-12',p:1,fixe:1,t:"Le stage de 1re année idéal :",o:[
+  ["une ESN qui gère les réseaux et les serveurs de ses clients",-1],["une équipe qui développe des applications",1],["une entreprise qui fait les deux, pour comparer",0]]},
+ {k:'or-13',p:2,fixe:1,t:"Le métier qui vous attire le plus aujourd'hui :",o:[
+  ["Technicien support",-1],["Administrateur systèmes et réseaux",-1],["Ingénieur cloud",-1],["Analyste cybersécurité (SOC)",-1],
+  ["Développeur web ou d'applications",1],["Développeur IA, orchestrateur d'agents",1],["Développeur sécurité applicative (DevSecOps)",1],
+  ["Ingénieur DevOps",0],["Data engineer ou analyste de données",1],["Consultant ERP (Odoo, Microsoft)",1],
+  ["Testeur, automatisation des tests (QA)",1],["Chef de projet ou product owner",0]]},
+ {k:'or-14',p:0,fixe:1,t:"Pour travailler chez vous, vous disposez de…",o:[
+  ["un ordinateur à moi",0],["un ordinateur partagé avec la famille",0],["seulement un téléphone ou une tablette",0],["rien pour l'instant",0]]},
+ {k:'or-15',p:0,fixe:1,t:"Aujourd'hui, votre choix provisoire :",o:[["SISR",0],["SLAM",0],["j'hésite",0]]},
+ {k:'or-16',p:0,fixe:1,t:"Vous êtes sûr de ce choix…",o:[["pas du tout",0],["un peu",0],["assez",0],["tout à fait",0]]}
+];
+var PROFILS = ['SISR marqué','plutôt SISR','mixte','plutôt SLAM','SLAM marqué'];
+var PHRASES = [
+ "Vos réponses penchent nettement vers l'infrastructure : faire fonctionner, dépanner et sécuriser les réseaux et les serveurs.",
+ "Vos réponses penchent plutôt vers l'infrastructure, avec un intérêt pour le développement.",
+ "Vos réponses se partagent entre les deux options. C'est fréquent : discutez-en avec un BTS2 de chaque option, et regardez quel quotidien vous attire.",
+ "Vos réponses penchent plutôt vers le développement, avec un intérêt pour l'infrastructure.",
+ "Vos réponses penchent nettement vers le développement : concevoir, construire et faire évoluer des applications."
+];
+/* Les métiers, avec ce qu'on y fait et le lien avec les séances du semestre. */
+var METIERS = {
+ A:{n:"Technicien support",s:1,f:"Prend les tickets, diagnostique et dépanne les utilisateurs.",c:"Windows, Active Directory, outils de ticketing"},
+ B:{n:"Administrateur systèmes et réseaux",s:1,f:"Installe et maintient serveurs, switchs et pare-feu.",c:"Linux, Windows Server, réseau, scripts"},
+ C:{n:"Ingénieur cloud",s:1,f:"Héberge et fait tourner les services dans le cloud.",c:"virtualisation, cloud, automatisation · après expérience"},
+ D:{n:"Analyste cybersécurité (SOC)",s:1,f:"Surveille les alertes et réagit aux attaques.",c:"journaux, supervision, réseau · après expérience"},
+ E:{n:"Développeur web ou d'applications",s:0,f:"Conçoit et fait évoluer des applications métiers et des API.",c:"PHP/Laravel, C#/.NET, SQL, Git · le socle du SLAM"},
+ F:{n:"Développeur IA, orchestrateur d'agents",s:0,f:"Intègre l'IA dans les applications, pilote des agents et vérifie leurs résultats.",c:"API, tests, données, sécurité · métier qui monte"},
+ G:{n:"Développeur sécurité applicative",s:0,f:"Rend le code sûr : audit, correction, tests qui rejouent les attaques.",c:"OWASP, tests, CI · séances 7 et 8"},
+ H:{n:"Ingénieur DevOps",s:0,f:"Automatise la livraison du code jusqu'à la production.",c:"Git, CI/CD, conteneurs · séances 4 et 5"},
+ I:{n:"Data engineer ou analyste de données",s:0,f:"Collecte, nettoie et fait parler les données.",c:"SQL, pipelines de données · séance 3"},
+ J:{n:"Consultant ERP",s:0,f:"Adapte un logiciel de gestion (Odoo, Microsoft) au métier du client.",c:"analyse du besoin, paramétrage, un peu de code"},
+ K:{n:"Testeur, automatisation des tests (QA)",s:0,f:"Écrit les tests qui vérifient chaque version, souvent avec l'IA.",c:"tests automatisés, Playwright, CI · séance 7"},
+ L:{n:"Chef de projet ou product owner",s:0,f:"Traduit le besoin, organise l'équipe, priorise.",c:"méthodes agiles · après expérience"}
+};
+var SUGG = {0:['B','D','C'],1:['B','C','H'],2:['H','G','B'],3:['E','G','F'],4:['E','F','K']};
+
+/* ─── État et stockage local ─────────────────────────────────────── */
+var CLE = 'orientation-bts1';
+var R = {}, I = 0, ORDRE = {};
+try { var x = JSON.parse(localStorage.getItem(CLE)); if (x && x.r) { R = x.r; ORDRE = x.ordre || {}; } } catch (e) {}
+function garder(){ try { localStorage.setItem(CLE, JSON.stringify({r:R, ordre:ORDRE})); } catch (e) {} }
+function $(id){ return document.getElementById(id); }
+function vue(v){ ['accueil','question','resultat'].forEach(function(n){ $('v-'+n).hidden = n !== v; }); window.scrollTo(0,0); }
+function lettre(i){ return String.fromCharCode(65+i); }
+
+/* ─── Connexion : la session du portail (même origine) ───────────── */
+var sb = null, MOI = null;
+var CFG = { url: "https://pjuymnnblbydpjlpnoeh.supabase.co",
+            cle: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBqdXltbm5ibGJ5ZHBqbHBub2VoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg0MDc2MDgsImV4cCI6MjEwMzk4MzYwOH0.j9WJv6pdpfrWR1GS1MZODZ1Q3ivWmTEiBxcuHyNlAoQ" };
+var PORTAIL = "https://ggaillard.github.io/portail-bts/";
+function identite(){
+  var z = $('identite');
+  function ko(txt){ z.innerHTML = '<span class="pastille ko">Non identifié</span> <span></span>'; z.lastChild.innerHTML = txt; }
+  if (!window.supabase || !window.supabase.createClient) { ko("Pas de connexion : vous pourrez voir votre profil, mais pas l'envoyer."); return Promise.resolve(); }
+  sb = window.supabase.createClient(CFG.url, CFG.cle, { auth: { persistSession: true, autoRefreshToken: true } });
+  return sb.auth.getSession().then(function(s){
+    if (!s || !s.data || !s.data.session) throw 0;
+    return sb.rpc('qui_suis_je');
+  }).then(function(r){
+    if (!r || r.error || !r.data || !r.data.numero) throw 0;
+    MOI = r.data;
+    z.innerHTML = '<span class="pastille ok">Identifié</span> <span></span>';
+    z.lastChild.textContent = (r.data.classe_nom || r.data.classe_code) + ' · n° ' + r.data.numero + ' — vos réponses pourront être envoyées à votre enseignant.';
+    return sb.rpc('mon_orientation').then(function(m){
+      if (m && m.data && m.data.le) {
+        var d = new Date(m.data.le);
+        $('deja').hidden = false;
+        $('deja').textContent = 'Vous avez déjà envoyé vos réponses le ' + d.toLocaleDateString('fr-FR') + ' à ' +
+          d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}) + '. Vous pouvez refaire le questionnaire : le nouvel envoi remplacera l\'ancien.';
+      }
+    });
+  }).catch(function(){
+    ko('Pour pouvoir envoyer vos réponses, ouvrez d\'abord <a href="' + PORTAIL + '">le portail</a> et identifiez-vous, puis revenez sur cette page <b>dans le même navigateur</b>. Vous pouvez aussi commencer tout de suite.');
+  });
+}
+
+/* ─── Les questions ──────────────────────────────────────────────── */
+function ordreDe(q){
+  if (q.fixe) return q.o.map(function(_, i){ return i; });
+  if (!ORDRE[q.k]) { ORDRE[q.k] = Math.random() < 0.5 ? [0,1] : [1,0]; garder(); }
+  return ORDRE[q.k];
+}
+function poser(){
+  var q = Q[I];
+  $('q-partie').textContent = I < 10 ? 'Partie 1 · ce qui vous attire' : 'Partie 2 · votre projet';
+  $('q-prog').style.width = Math.round(I / Q.length * 100) + '%';
+  $('q-texte').textContent = q.t;
+  $('q-num').textContent = (I+1) + ' / ' + Q.length;
+  $('b-prec').style.visibility = I ? 'visible' : 'hidden';
+  var z = $('q-options'); z.innerHTML = '';
+  ordreDe(q).forEach(function(i){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'opt';
+    b.textContent = q.o[i][0];
+    b.setAttribute('aria-pressed', R[q.k] === lettre(i) ? 'true' : 'false');
+    b.addEventListener('click', function(){
+      R[q.k] = lettre(i); garder();
+      if (I < Q.length - 1) { I++; poser(); } else { resultat(); }
+    });
+    z.appendChild(b);
+  });
+  vue('question');
+  var p = z.querySelector('[aria-pressed=true]') || z.firstChild; if (p) p.focus({preventScroll:true});
+}
+$('b-prec').addEventListener('click', function(){ if (I > 0) { I--; poser(); } });
+
+/* ─── Le calcul du profil ────────────────────────────────────────── */
+function calcul(){
+  var s = 0, max = 0;
+  Q.forEach(function(q){
+    if (!q.p) return;
+    var top = Math.max.apply(null, q.o.map(function(o){ return Math.abs(o[1]); }));
+    max += q.p * top;
+    var l = R[q.k]; if (!l) return;
+    s += q.p * q.o[l.charCodeAt(0) - 65][1];
+  });
+  var pct = Math.round((s + max) / (2 * max) * 100);
+  var niv = pct < 25 ? 0 : pct < 42 ? 1 : pct <= 58 ? 2 : pct <= 75 ? 3 : 4;
+  var nA = 0, nB = 0;
+  Q.slice(0,10).forEach(function(q){ if (R[q.k] === 'A') nA++; else if (R[q.k] === 'B') nB++; });
+  return { pct: pct, niv: niv, sisr: nA, slam: nB };
+}
+
+function carteMetier(cle){
+  var m = METIERS[cle], d = document.createElement('div');
+  d.className = 'metier' + (m.s ? ' sisr' : '');
+  d.innerHTML = '<h4></h4><p></p><p class="tag"></p>';
+  d.querySelector('h4').textContent = m.n + (m.s ? ' · SISR' : (cle === 'H' || cle === 'L') ? ' · les deux' : ' · SLAM');
+  d.querySelector('p').textContent = m.f;
+  d.querySelector('.tag').textContent = m.c;
+  return d;
+}
+
+function resultat(){
+  var c = calcul();
+  $('curseur').style.left = c.pct + '%';
+  $('jauge').setAttribute('aria-label', 'Part SLAM : ' + c.pct + ' %');
+  $('r-profil').textContent = PROFILS[c.niv] + ' · ' + c.pct + ' % SLAM';
+  $('r-phrase').textContent = PHRASES[c.niv] + ' Dans la partie 1, ' + c.slam + ' réponse' + (c.slam > 1 ? 's' : '') +
+    ' sur 10 penchent SLAM et ' + c.sisr + ' penchent SISR.';
+
+  var choix = {A:'SISR', B:'SLAM', C:"vous hésitez"}[R['or-15']] || '';
+  var txt = '';
+  if (R['or-15'] === 'A' && c.niv >= 3) txt = "Vous avez indiqué SISR, mais vos réponses penchent SLAM : un bon sujet à aborder avec votre enseignant.";
+  else if (R['or-15'] === 'B' && c.niv <= 1) txt = "Vous avez indiqué SLAM, mais vos réponses penchent SISR : un bon sujet à aborder avec votre enseignant.";
+  else if (R['or-15'] === 'C') txt = "Vous hésitez : c'est normal en décembre. Parlez à un BTS2 de chaque option et regardez les métiers ci-dessous.";
+  else if (choix) txt = "Votre choix provisoire (" + choix + ") va dans le même sens que vos réponses.";
+  $('r-choix').textContent = txt;
+
+  var slamCote = c.niv >= 2 || R['or-15'] === 'B';
+  var ordiKo = R['or-14'] === 'C' || R['or-14'] === 'D';
+  $('r-ordi').innerHTML = (slamCote && ordiKo)
+    ? '<p class="warn"><b>Attention :</b> en SLAM, il y a des devoirs maison sur ordinateur. Vous avez indiqué ne pas en avoir à vous : parlez-en à votre enseignant, pour chercher une solution ensemble.</p>' : '';
+
+  var z = $('r-metiers'); z.innerHTML = '';
+  var liste = SUGG[c.niv].slice();
+  var m13 = R['or-13'];
+  if (m13) { liste = liste.filter(function(k){ return k !== m13; }); liste.unshift(m13); }
+  liste.slice(0, 4).forEach(function(k){ z.appendChild(carteMetier(k)); });
+
+  $('r-slam').hidden = !(c.niv >= 2 || R['or-15'] === 'B' || (m13 && !METIERS[m13].s));
+  $('r-sisr').hidden = !(c.niv <= 2 || R['or-15'] === 'A' || (m13 && METIERS[m13].s));
+
+  // L'aperçu de l'envoi : exactement ce qui part.
+  var t = $('r-apercu'); t.innerHTML = '<tr><th>Question</th><th>Votre réponse</th></tr>';
+  Q.forEach(function(q){
+    var l = R[q.k]; if (!l) return;
+    var tr = document.createElement('tr');
+    tr.innerHTML = '<td></td><td></td>';
+    tr.firstChild.textContent = q.t;
+    tr.lastChild.textContent = l + ' — ' + q.o[l.charCodeAt(0)-65][0];
+    t.appendChild(tr);
+  });
+  var tr2 = document.createElement('tr'); tr2.innerHTML = '<td>Profil calculé</td><td></td>';
+  tr2.lastChild.textContent = PROFILS[c.niv] + ' (' + c.pct + ' % SLAM)'; t.appendChild(tr2);
+
+  var b = $('b-envoyer'), st = $('r-statut');
+  b.disabled = !MOI;
+  st.innerHTML = MOI ? '' : 'Envoi impossible : vous n\'êtes pas identifié. Ouvrez <a href="' + PORTAIL + '">le portail</a>, identifiez-vous, puis rouvrez cette page dans le même navigateur : vos réponses sont gardées.';
+  vue('resultat');
+}
+
+$('b-envoyer').addEventListener('click', function(){
+  var c = calcul(), charge = {};
+  Q.forEach(function(q){ if (R[q.k]) charge[q.k] = R[q.k]; });
+  charge['or-profil'] = lettre(c.niv);
+  charge['or-pct'] = String(c.pct);
+  var b = this, st = $('r-statut');
+  b.disabled = true; st.textContent = 'Envoi…';
+  sb.rpc('deposer_orientation', { p_reponses: charge }).then(function(r){
+    var d = r && r.data;
+    if (r.error || !d || !d.ok) {
+      var motif = (d && d.motif) || (r.error && r.error.message) || '';
+      st.textContent = motif === 'fermee' ? "Le questionnaire est fermé : votre enseignant ne reçoit plus de réponses."
+        : motif === 'non_identifie' ? "Vous n'êtes plus identifié : rouvrez le portail, puis cette page."
+        : motif === 'pas_de_seance' ? "Ce questionnaire n'est pas ouvert pour votre classe."
+        : "L'envoi a échoué (" + motif + "). Réessayez dans un instant.";
+      b.disabled = false; return;
+    }
+    st.innerHTML = '<span class="pastille ok">Envoyé</span> ' + d.enregistrees + ' réponses reçues par votre enseignant. Merci !';
+    b.textContent = 'Renvoyer'; b.disabled = false;
+  }, function(){ st.textContent = "L'envoi a échoué : vérifiez votre connexion et réessayez."; b.disabled = false; });
+});
+
+$('b-go').addEventListener('click', function(){
+  var n = Q.findIndex(function(q){ return !R[q.k]; });
+  if (n < 0) { resultat(); return; }
+  I = n; poser();
+});
+$('b-refaire').addEventListener('click', function(){ R = {}; ORDRE = {}; garder(); I = 0; poser(); });
+
+identite();
+</script>
+</body>
+</html>
