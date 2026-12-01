@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SISR ou SLAM ? — Mon parcours BTS SIO</title>
+<title>Positionnement et orientation — Mon parcours BTS SIO</title>
 <style>
 :root{--bg:#f4f6f8;--card:#fff;--ink:#17202b;--mute:#5d6774;--line:#dfe4ea;--acc:#0f766e;--acc2:#e3f4f2;--warn:#a1520b;--warnbg:#fdf2e4;--sisr:#1d4ed8;--sisr2:#e6edfb;--slam:#c2410c;--slam2:#fbece4;--r:12px}
 *{box-sizing:border-box}
@@ -43,6 +43,9 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 .id{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px}
 .pastille{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:600}
 .pastille.ok{background:var(--acc2);color:var(--acc)}.pastille.ko{background:var(--warnbg);color:var(--warn)}
+.lvl{display:inline-flex;gap:4px;vertical-align:middle}.lvl i{width:26px;height:9px;border-radius:5px;background:#e4e8ed}.lvl i.on{background:var(--acc)}
+.niv{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.opt.idk{color:var(--mute);font-style:italic}
 .sources{font-size:13px;color:var(--mute)}.sources a{color:var(--mute)}
 a{color:var(--acc)}
 [hidden]{display:none!important}
@@ -50,8 +53,8 @@ a{color:var(--acc)}
 </head>
 <body>
 <header>
-<h1>SISR ou SLAM ?</h1>
-<p class="sub">BTS SIO 1re année · un questionnaire pour éclairer votre choix d'option</p>
+<h1>Ce que je sais, ce qui m'attire : SISR ou SLAM ?</h1>
+<p class="sub">BTS SIO 1re année · semestre 1 · positionnement et orientation</p>
 </header>
 <main>
 
@@ -60,8 +63,9 @@ a{color:var(--acc)}
 <div class="card">
 <h2>Avant de commencer</h2>
 <ul class="tight">
-<li><b>16 questions</b>, environ 8 minutes. Il n'y a <b>pas de bonne réponse</b> : répondez ce qui vous ressemble, pas ce qui vous paraît « bien ».</li>
-<li>À la fin, vous voyez votre profil, des métiers qui vous correspondent et la façon dont ces métiers évoluent.</li>
+<li><b>Partie 1 · ce que vous savez déjà</b> : le positionnement du semestre 1, sur 4 compétences (web, données, DevOps, sécurité). Les questions montent en difficulté tant que vous réussissez et s'arrêtent au premier « je ne sais pas » : entre 4 et 16 questions, environ 5 minutes. Ici, il y a une bonne réponse — mais <b>« je ne sais pas » est une réponse utile</b> : ne devinez pas.</li>
+<li><b>Parties 2 et 3 · ce qui vous attire, votre projet</b> : 16 questions, environ 5 minutes. Là, il n'y a <b>pas de bonne réponse</b> : répondez ce qui vous ressemble.</li>
+<li>À la fin : vos niveaux, votre profil SISR ou SLAM, des métiers qui vous correspondent et la façon dont ils évoluent.</li>
 <li>Le questionnaire <b>ne décide rien</b> et n'est <b>pas noté</b>. C'est un point de départ pour en parler avec votre enseignant et avec les BTS2.</li>
 <li>Au clavier : touches <b>1</b>, <b>2</b>, <b>3</b>… pour choisir, <b>Retour arrière</b> pour revenir.</li>
 </ul>
@@ -87,8 +91,14 @@ a{color:var(--acc)}
 
 <!-- ─── Résultat ────────────────────────────────────────────── -->
 <section id="v-resultat" hidden>
+<div class="card" id="r-pos">
+<h2>Ce que vous savez déjà · positionnement du semestre 1</h2>
+<div id="r-niveaux"></div>
+<p id="r-commencer"></p>
+<p class="lab">Un niveau n'est pas une note : il dit par où commencer. <a href="index.html#bts1-s1" id="r-parcours">Voir mon parcours de travail</a> (vos niveaux y sont déjà reportés).</p>
+</div>
 <div class="card">
-<h2>Votre profil</h2>
+<h2>Votre profil SISR ou SLAM</h2>
 <div class="jauge" role="img" id="jauge"><b id="curseur"></b></div>
 <div class="jauge-l"><span>SISR</span><span>SLAM</span></div>
 <p class="profil" id="r-profil"></p>
@@ -131,7 +141,7 @@ a{color:var(--acc)}
 
 <div class="card" id="r-envoi">
 <h2>Envoyer à mon enseignant</h2>
-<p>Voici exactement ce qui sera envoyé, avec votre numéro d'étudiant : vos réponses (lettres), votre profil et votre part SLAM. Rien d'autre.</p>
+<p>Voici exactement ce qui sera envoyé, avec votre numéro d'étudiant : vos niveaux de positionnement, vos réponses (lettres), votre profil et votre part SLAM. Rien d'autre.</p>
 <details><summary>Voir le détail</summary><table id="r-apercu"></table></details>
 <p style="margin-top:12px"><button class="btn" id="b-envoyer">Envoyer à mon enseignant</button></p>
 <p id="r-statut" class="lab" role="status"></p>
@@ -147,6 +157,7 @@ relevé d'offres de développeur 2026 (Welcome to the Jungle, Jooble, Indeed). D
 
 </main>
 
+<script src="profils.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script>
 /* =====================================================================
@@ -192,7 +203,7 @@ var Q = [
  {k:'or-15',p:0,fixe:1,t:"Aujourd'hui, votre choix provisoire :",o:[["SISR",0],["SLAM",0],["j'hésite",0]]},
  {k:'or-16',p:0,fixe:1,t:"Vous êtes sûr de ce choix…",o:[["pas du tout",0],["un peu",0],["assez",0],["tout à fait",0]]}
 ];
-var PROFILS = ['SISR marqué','plutôt SISR','mixte','plutôt SLAM','SLAM marqué'];
+var NOMS_PROFIL = ['SISR marqué','plutôt SISR','mixte','plutôt SLAM','SLAM marqué'];
 var PHRASES = [
  "Vos réponses penchent nettement vers l'infrastructure : faire fonctionner, dépanner et sécuriser les réseaux et les serveurs.",
  "Vos réponses penchent plutôt vers l'infrastructure, avec un intérêt pour le développement.",
@@ -265,7 +276,7 @@ function ordreDe(q){
 }
 function poser(){
   var q = Q[I];
-  $('q-partie').textContent = I < 10 ? 'Partie 1 · ce qui vous attire' : 'Partie 2 · votre projet';
+  $('q-partie').textContent = I < 10 ? 'Partie 2 · ce qui vous attire' : 'Partie 3 · votre projet';
   $('q-prog').style.width = Math.round(I / Q.length * 100) + '%';
   $('q-texte').textContent = q.t;
   $('q-num').textContent = (I+1) + ' / ' + Q.length;
@@ -289,10 +300,67 @@ function poser(){
 $('b-prec').addEventListener('click', function(){ if (I > 0) { I--; poser(); } });
 document.addEventListener('keydown', function(e){
   if ($('v-question').hidden || e.ctrlKey || e.metaKey || e.altKey) return;
-  if (e.key === 'Backspace') { e.preventDefault(); if (I > 0) { I--; poser(); } return; }
+  if (e.key === 'Backspace') { e.preventDefault(); if (!POS && I > 0) { I--; poser(); } return; }
   var n = parseInt(e.key, 10); if (!(n >= 1)) return;
   var b = $('q-options').children[n - 1]; if (b) { e.preventDefault(); b.click(); }
 });
+
+/* ─── Partie 1 : le positionnement adaptatif (profil bts1-s1 de profils.js) ───
+   Même règle que l'outil « Mon parcours » : on part du niveau 1 de chaque
+   compétence ; réussite → niveau suivant ; erreur ou « je ne sais pas » →
+   arrêt, le niveau acquis est le dernier réussi. Variante a des questions.
+   Le niveau est envoyé sous pos-<compétence>, lettre A (niveau 0) … E (4).  */
+var PROFIL_POS = (window.PROFILS || {})['bts1-s1'];
+var COMPS = PROFIL_POS ? PROFIL_POS.comps : [];
+var POS = null;   // { c: indice de compétence, lvl: niveau en cours, n: questions posées }
+function posFait(){ return COMPS.length && COMPS.every(function(c){ return R['pos-' + c.id]; }); }
+function melange(n){ var a = []; for (var i = 0; i < n; i++) a.push(i);
+  for (var j = n - 1; j > 0; j--) { var k = Math.floor(Math.random() * (j + 1)); var t = a[j]; a[j] = a[k]; a[k] = t; } return a; }
+function poserPos(){
+  if (POS.c >= COMPS.length) { I = 0; POS = null; poser(); return; }
+  var comp = COMPS[POS.c];
+  if (POS.lvl >= 4) { finirComp(4); return; }
+  var it = comp.niv[POS.lvl].a;
+  $('q-partie').textContent = 'Partie 1 · ce que vous savez déjà — ' + comp.nom + ' · question de niveau ' + (POS.lvl + 1) + ' / 4';
+  $('q-prog').style.width = Math.round((POS.c + POS.lvl / 4) / COMPS.length * 100) + '%';
+  $('q-texte').innerHTML = it.q;
+  $('q-num').textContent = 'compétence ' + (POS.c + 1) + ' / ' + COMPS.length;
+  $('b-prec').style.visibility = 'hidden';
+  var z = $('q-options'); z.innerHTML = '';
+  function bouton(html, juste, idk){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'opt' + (idk ? ' idk' : '');
+    var k = document.createElement('kbd'); k.textContent = String(z.children.length + 1);
+    var sp = document.createElement('span'); sp.innerHTML = html;
+    b.appendChild(k); b.appendChild(sp);
+    b.addEventListener('click', function(){ if (juste) { POS.lvl++; poserPos(); } else finirComp(POS.lvl); });
+    z.appendChild(b);
+  }
+  melange(it.o.length).forEach(function(i){ bouton(it.o[i], i === 0, false); });
+  bouton('Je ne sais pas', false, true);
+  vue('question');
+  z.firstChild.focus({preventScroll:true});
+}
+function finirComp(niveau){
+  R['pos-' + COMPS[POS.c].id] = lettre(niveau); garder();
+  POS = { c: POS.c + 1, lvl: 0 }; poserPos();
+}
+function niveauDe(c){ var l = R['pos-' + c.id]; return l ? l.charCodeAt(0) - 65 : 0; }
+// Reporte les niveaux dans l'outil « Mon parcours » (même navigateur) : son
+// parcours et son planning partent alors de là, sans refaire le test.
+function reporterDansParcours(){
+  try {
+    var K = 'parcours-bts-sio-v2', S = JSON.parse(localStorage.getItem(K)) || {};
+    S.data = S.data || {}; S.classe = 'BTS1'; S.sem = 'S1';
+    var d = S.data['bts1-s1'] = S.data['bts1-s1'] || { niv: {}, hist: [], h: 3, fait: false };
+    COMPS.forEach(function(c){ d.niv[c.id] = niveauDe(c); });
+    d.hist = d.hist || [];
+    var der = d.hist[d.hist.length - 1];
+    if (!der || JSON.stringify(der.niv) !== JSON.stringify(d.niv))   // une ligne par positionnement, pas par affichage
+      d.hist.push({ d: new Date().toISOString().slice(0, 10), mode: 'positionnement', niv: Object.assign({}, d.niv) });
+    d.fait = true; localStorage.setItem(K, JSON.stringify(S));
+  } catch (e) {}
+}
 
 /* ─── Le calcul du profil ────────────────────────────────────────── */
 function calcul(){
@@ -323,9 +391,25 @@ function carteMetier(cle){
 
 function resultat(){
   var c = calcul();
+  var zn = $('r-niveaux'); zn.innerHTML = '';
+  var faible = null;
+  COMPS.forEach(function(comp){
+    var n = niveauDe(comp), row = document.createElement('div');
+    row.className = 'niv';
+    row.innerHTML = '<b></b><span><span class="lvl">' + [0,1,2,3].map(function(i){ return '<i class="' + (i < n ? 'on' : '') + '"></i>'; }).join('') +
+      '</span> niveau ' + n + ' / 4</span>';
+    row.querySelector('b').textContent = comp.nom;
+    zn.appendChild(row);
+    if (n < 4 && (faible === null || n < niveauDe(faible))) faible = comp;
+  });
+  $('r-commencer').innerHTML = faible
+    ? '<b>Par où commencer :</b> ' + faible.nom + ' — ' + faible.niv[niveauDe(faible)].act.join(' ; ') + '.'
+    : '<b>Les quatre compétences du semestre sont au niveau 4.</b> Allez plus loin dans votre parcours de travail.';
+  $('r-pos').hidden = !COMPS.length;
+  reporterDansParcours();
   $('curseur').style.left = c.pct + '%';
   $('jauge').setAttribute('aria-label', 'Part SLAM : ' + c.pct + ' %');
-  $('r-profil').textContent = PROFILS[c.niv] + ' · ' + c.pct + ' % SLAM';
+  $('r-profil').textContent = NOMS_PROFIL[c.niv] + ' · ' + c.pct + ' % SLAM';
   $('r-phrase').textContent = PHRASES[c.niv] + ' Dans la partie 1, ' + c.slam + ' réponse' + (c.slam > 1 ? 's' : '') +
     ' sur 10 penchent SLAM et ' + c.sisr + ' penchent SISR.';
 
@@ -361,8 +445,13 @@ function resultat(){
     tr.lastChild.textContent = l + ' — ' + q.o[l.charCodeAt(0)-65][0];
     t.appendChild(tr);
   });
+  COMPS.forEach(function(comp){
+    var trp = document.createElement('tr'); trp.innerHTML = '<td></td><td></td>';
+    trp.firstChild.textContent = 'Positionnement · ' + comp.nom; trp.lastChild.textContent = 'niveau ' + niveauDe(comp) + ' / 4';
+    t.appendChild(trp);
+  });
   var tr2 = document.createElement('tr'); tr2.innerHTML = '<td>Profil calculé</td><td></td>';
-  tr2.lastChild.textContent = PROFILS[c.niv] + ' (' + c.pct + ' % SLAM)'; t.appendChild(tr2);
+  tr2.lastChild.textContent = NOMS_PROFIL[c.niv] + ' (' + c.pct + ' % SLAM)'; t.appendChild(tr2);
 
   var b = $('b-envoyer'), st = $('r-statut');
   b.disabled = !MOI;
@@ -373,6 +462,7 @@ function resultat(){
 $('b-envoyer').addEventListener('click', function(){
   var c = calcul(), charge = {};
   Q.forEach(function(q){ if (R[q.k]) charge[q.k] = R[q.k]; });
+  COMPS.forEach(function(comp){ if (R['pos-' + comp.id]) charge['pos-' + comp.id] = R['pos-' + comp.id]; });
   charge['or-profil'] = lettre(c.niv);
   charge['or-pct'] = String(c.pct);
   var b = this, st = $('r-statut');
@@ -392,12 +482,17 @@ $('b-envoyer').addEventListener('click', function(){
   }, function(){ st.textContent = "L'envoi a échoué : vérifiez votre connexion et réessayez."; b.disabled = false; });
 });
 
-$('b-go').addEventListener('click', function(){
+function demarrer(){
+  if (COMPS.length && !posFait()) {   // positionnement interrompu : on le reprend de zéro
+    COMPS.forEach(function(c){ delete R['pos-' + c.id]; }); garder();
+    POS = { c: 0, lvl: 0 }; poserPos(); return;
+  }
   var n = Q.findIndex(function(q){ return !R[q.k]; });
   if (n < 0) { resultat(); return; }
   I = n; poser();
-});
-$('b-refaire').addEventListener('click', function(){ R = {}; ORDRE = {}; garder(); I = 0; poser(); });
+}
+$('b-go').addEventListener('click', demarrer);
+$('b-refaire').addEventListener('click', function(){ R = {}; ORDRE = {}; garder(); I = 0; demarrer(); });
 
 identite();
 </script>
