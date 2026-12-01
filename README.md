@@ -19,7 +19,7 @@ La classe et le semestre sont déjà choisis à l'ouverture (l'étudiant peut en
 
 **https://ggaillard.github.io/BTS-positionnement-parcours/orientation.html**
 
-Seize questions : dix sur les appétences (une réponse « SISR », une réponse « SLAM », ordre mélangé), six sur le projet (après le BTS, stage, métier visé, ordinateur à la maison, choix provisoire, certitude). L'outil calcule un profil sur cinq niveaux (SISR marqué → SLAM marqué) et la part SLAM, puis montre des métiers et leur évolution.
+La page commence par le **positionnement du BTS1, semestre 1** (profil `bts1-s1` de `profils.js`, même règle adaptative que l'outil : 4 à 16 questions), puis seize questions : dix sur les appétences (une réponse « SISR », une réponse « SLAM », ordre mélangé), six sur le projet (après le BTS, stage, métier visé, ordinateur à la maison, choix provisoire, certitude). L'outil calcule un profil sur cinq niveaux (SISR marqué → SLAM marqué) et la part SLAM, puis montre les niveaux, des métiers et leur évolution. Les niveaux sont aussi reportés dans « Mon parcours » (même navigateur).
 
 À la différence du positionnement, l'étudiant peut **envoyer** ses réponses à l'enseignant : la page reprend la session du portail (même origine `ggaillard.github.io`), montre exactement ce qui part, et appelle `deposer_orientation()`. Sans session, elle renvoie vers le portail ; aucune saisie de numéro ici. Les réponses se lisent dans le portail, Bilan › « Orientation SISR / SLAM ».
 
